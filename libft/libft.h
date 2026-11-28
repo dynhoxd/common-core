@@ -6,7 +6,7 @@
 /*   By: jabernar <jabernar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 21:18:30 by jabernar          #+#    #+#             */
-/*   Updated: 2026/11/12 15:22:29 by jabernar         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:40:12 by jabernar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <string.h>
 # include <fcntl.h>
 # include <unistd.h>
+# include <stdarg.h>
 
 typedef struct s_list
 {
@@ -70,5 +71,14 @@ void			ft_lstclear(t_list **lst, void (*del)(void*));
 void			ft_lstiter(t_list *lst, void (*f)(void *));
 t_list			*ft_lstmap(t_list *lst, void *(*f)(void *),
 					void (*del)(void *));
+int				ft_printf(const char *str, ...);
+int				ft_type_call(char ch, va_list args);
+int				ft_putchar_ri(char c);
+int				ft_putstr_ri(const char *str);
+int				ft_putptr(void *p);
+int				ft_puthexa(unsigned long n, char base);
+int				ft_putnbr_signed(int n);
+int				ft_putnbr_unsigned(unsigned int n);
+int				ft_scape_format(char c);
 
 #endif

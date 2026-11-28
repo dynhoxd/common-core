@@ -6,7 +6,7 @@
 #    By: jabernar <jabernar@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 14:52:40 by jabernar          #+#    #+#              #
-#    Updated: 2026/11/12 15:28:50 by jabernar         ###   ########.fr        #
+#    Updated: 2026/11/27 16:42:27 by jabernar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -58,7 +58,9 @@ SRCS = ft_atoi.c \
 	ft_lstdelone.c \
 	ft_lstclear.c \
 	ft_lstiter.c \
-	ft_lstmap.c
+	ft_lstmap.c \
+	ft_printf.c \
+	ft_printf_types.c
 	
 OBJS = $(SRCS:%.c=%.o)
 
