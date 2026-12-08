@@ -5,43 +5,53 @@
 #                                                     +:+ +:+         +:+      #
 #    By: jabernar <jabernar@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/11/28 20:01:23 by jabernar          #+#    #+#              #
-#    Updated: 2026/11/28 20:16:04 by jabernar         ###   ########.fr        #
+#    Created: 2026/12/05 19:35:33 by ibeltram          #+#    #+#              #
+#    Updated: 2026/12/08 17:02:44 by jabernar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = push_swap
+NAME	= push_swap
+CC 		= cc
+CFLAGS 	= -Wall -Wextra -Werror
+RM 		= rm -f
 
-LIBFT_DIR = libft
+INCLUDES = -I.
 
-LIBFT = $(LIB_DIR)/libft.a
+SRCS	= main.c \
+			error_handling/error_exit.c \
+			error_handling/free.c \
+			parsing/create_node.c \
+			parsing/minilibft.c \
+			parsing/parse_args.c \
+			parsing/parse_config.c \
+			algorithms/strategy.c \
+			algorithms/disorder.c \
+			algorithms/simple.c \
+			algorithms/medium.c \
+			algorithms/complex.c \
+			sorting/run_sort.c \
+			operations/record_ops.c \
+			operations/push.c \
+			operations/rotate.c \
+			operations/rev_rotate.c \
+			operations/swap.c
 
-CC = cc
-
-FLAGS = -c -Wall -Werror -Wextra
-
-SRCS = operations.c
-
-OBJS = $(SRCS:%.c=%.o)
+OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(FLAGS) $(OBJS) -L $(LIBFT_DIR) -lft -o $(NAME)
-
-$(LIBFT):
-	make -C $(LIBFT_DIR)
-
 %.o: %.c
-	$(CC) $(FLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) -o $(NAME)
 
 clean:
-	make -C $(LIBFT_DIR) fclean
-	rm -f $(OBJS)
+	$(RM) $(OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re
+.PHONY: all clean fclean re

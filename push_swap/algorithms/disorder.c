@@ -1,40 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
+/*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jabernar <jabernar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ibeltram <ibeltram@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 22:33:43 by jabernar          #+#    #+#             */
-/*   Updated: 2026/11/28 22:47:02 by jabernar         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:33:26 by ibeltram         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	compute_disorder(t_list *a)
+double	compute_disorder(t_node *a)
 {
-	unsigned int	lst_size;
-	long			mistakes;
-	long			total_pairs;
-	long			i;
-	long			j;
+	long	mistakes;
+	long	total_pairs;
+	t_node	*temp_nxt;
 
-	lst_size = ft_lstsize(a);
 	mistakes = 0;
 	total_pairs = 0;
-	i = 0;
-	while (i < lst_size - 1)
+	if (!a || !a->next)
+		return (0);
+	while (a->next)
 	{
-		j = i + 1;
-		while (j < lst_size - 1)
+		temp_nxt = a->next;
+		while (temp_nxt)
 		{
 			total_pairs++;
-			if (a[i] > a[j])
-				mistakes += 1;
-			j++;
+			if (a->value > temp_nxt->value)
+				mistakes++;
+			temp_nxt = temp_nxt->next;
 		}
-		i++;
+		a = a->next;
 	}
-	return (mistakes / total_pairs);
+	return ((double)mistakes / total_pairs);
 }
